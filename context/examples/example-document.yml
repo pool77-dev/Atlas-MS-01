@@ -1,0 +1,22 @@
+document:
+
+  id: escudo-001
+
+  project: escudo-digital
+
+  title: La Matanza del Cerdo
+
+  source: dossier
+
+  author: Atlas
+
+  language: es
+
+  tags:
+    - fraude
+    - estafas
+    - investigación
+
+  text_path: documents/escudo-001.txt
+
+  checksum: pending

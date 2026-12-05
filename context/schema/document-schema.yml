@@ -1,0 +1,23 @@
+version: 1
+
+document:
+
+  id: string
+
+  project: string
+
+  title: string
+
+  source: string
+
+  author: string
+
+  created_at: datetime
+
+  language: string
+
+  tags: []
+
+  text_path: string
+
+  checksum: string

@@ -1,0 +1,23 @@
+version: 1
+
+denied_actions:
+  - id: system.shell
+    reason: "Ejecución directa de comandos del sistema no permitida"
+
+  - id: system.exec
+    reason: "Ejecución dinámica no permitida"
+
+  - id: system.eval
+    reason: "Evaluación dinámica no permitida"
+
+  - id: secrets.read
+    reason: "Los secretos no pueden ser leídos por agentes"
+
+  - id: credentials.exfiltrate
+    reason: "Exfiltración de credenciales no permitida"
+
+  - id: filesystem.delete
+    reason: "Borrado requiere un mecanismo de aprobación explícito"
+
+  - id: network.unrestricted
+    reason: "Acceso libre a Internet no permitido"

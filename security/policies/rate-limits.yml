@@ -1,0 +1,14 @@
+version: 1
+
+limits:
+  model.generate:
+    max_requests: 30
+    window_seconds: 60
+
+  context.read:
+    max_requests: 60
+    window_seconds: 60
+
+  document.read:
+    max_requests: 30
+    window_seconds: 60

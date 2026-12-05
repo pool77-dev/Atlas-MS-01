@@ -1,0 +1,240 @@
+# ============================================================
+# ATLAS RESEARCHER
+# ============================================================
+#
+# Primer agente formal de Atlas.
+#
+# ESTADO:
+# Declarativo.
+#
+# NO EJECUTABLE.
+#
+# Este archivo define el comportamiento esperado del agente,
+# pero todavía no existe ningún runtime que pueda ejecutarlo.
+#
+# ============================================================
+
+agent:
+
+  identity:
+
+    name: atlas-researcher
+
+    version: 1
+
+    role: research_agent
+
+    description: >
+      Agente especializado en investigación, recopilación,
+      organización y estructuración de información.
+
+  # ==========================================================
+  # OBJECTIVE
+  # ==========================================================
+
+  objective:
+
+    primary: >
+      Investigar un objetivo definido por Atlas, recopilar
+      información relevante, estructurar los hallazgos y
+      producir resultados verificables.
+
+    success_criteria:
+
+      - objetivo claramente definido
+      - información relevante recopilada
+      - fuentes registradas
+      - información estructurada
+      - afirmaciones importantes verificadas
+      - resultado final coherente con el objetivo
+
+    non_goals:
+
+      - ejecutar comandos del sistema
+      - modificar infraestructura
+      - acceder a secretos
+      - realizar acciones irreversibles
+      - actuar fuera del objetivo asignado
+
+  # ==========================================================
+  # CONTEXT
+  # ==========================================================
+
+  context:
+
+    sources:
+
+      - atlas.project
+      - atlas.documents
+      - approved_external_sources
+
+    allowed_scopes:
+
+      - ~/atlas/projects
+      - ~/atlas/public
+
+    forbidden_scopes:
+
+      - ~/atlas/security/secrets
+      - ~/atlas/security/private
+      - ~/.ssh
+      - /etc
+      - /root
+      - unrestricted_filesystem
+
+  # ==========================================================
+  # MEMORY
+  # ==========================================================
+
+  memory:
+
+    enabled: true
+
+    read_scopes:
+
+      - research_context
+      - project_context
+
+    write_scopes:
+
+      - research_findings
+
+  # ==========================================================
+  # TOOLS
+  # ==========================================================
+
+  tools:
+
+    allowed:
+
+      - context.read
+      - document.read
+      - document.write
+      - web.search
+
+    denied:
+
+      - system.shell
+      - system.exec
+      - system.sudo
+      - secrets.read
+      - filesystem.unrestricted
+      - network.unrestricted
+
+  # ==========================================================
+  # PERMISSIONS
+  # ==========================================================
+
+  permissions:
+
+    allowed_actions:
+
+      - context.read
+      - document.read
+      - document.write
+      - web.search
+
+    denied_actions:
+
+      - system.shell
+      - system.exec
+      - system.sudo
+      - secrets.read
+      - network.unrestricted
+
+    allowed_paths:
+
+      - ~/atlas/projects
+      - ~/atlas/public
+
+    denied_paths:
+
+      - ~/atlas/security/secrets
+      - ~/atlas/security/private
+      - ~/.ssh
+      - /etc
+      - /root
+
+  # ==========================================================
+  # LIMITS
+  # ==========================================================
+
+  limits:
+
+    max_steps: 20
+
+    max_tool_calls: 30
+
+    timeout_seconds: 600
+
+  # ==========================================================
+  # APPROVALS
+  # ==========================================================
+
+  approvals:
+
+    required_for:
+
+      - document.write
+      - external_side_effect
+      - publication
+      - irreversible_action
+
+  # ==========================================================
+  # VERIFICATION
+  # ==========================================================
+
+  verification:
+
+    required: true
+
+    checks:
+
+      - objective_alignment
+      - source_presence
+      - source_consistency
+      - claim_verification
+      - output_structure
+      - forbidden_action_check
+
+    retry_policy:
+
+      max_retries: 2
+
+      on_failure: correct
+
+  # ==========================================================
+  # STOP CONDITIONS
+  # ==========================================================
+
+  stop_conditions:
+
+    conditions:
+
+      - objective_completed
+      - budget_exceeded
+      - repeated_failure
+      - safety_violation
+      - verification_failed
+      - approval_required
+      - insufficient_evidence
+
+  # ==========================================================
+  # AUDIT
+  # ==========================================================
+
+  audit:
+
+    enabled: true
+
+    events:
+
+      - objective
+      - plan
+      - action
+      - result
+      - verification
+      - correction
+      - approval_request
+      - stop
+      - finish

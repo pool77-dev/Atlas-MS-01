@@ -1,0 +1,25 @@
+version: 1
+
+default: deny
+
+allowed_actions:
+
+  - id: model.generate
+    description: "Generar una respuesta mediante un modelo de IA"
+    requires_approval: false
+
+  - id: context.read
+    description: "Leer contexto previamente autorizado"
+    requires_approval: false
+
+  - id: document.read
+    description: "Leer un documento autorizado"
+    requires_approval: false
+
+  - id: document.write
+    description: "Escribir un documento dentro de una zona autorizada"
+    requires_approval: true
+
+  - id: audit.write
+    description: "Registrar una acción en la auditoría"
+    requires_approval: false

@@ -1,0 +1,16 @@
+version: 1
+
+read:
+  allowed:
+    - ~/atlas/projects
+    - ~/atlas/public
+
+write:
+  allowed:
+    - ~/atlas/projects
+
+denied:
+  - ~/atlas/security/secrets
+  - ~/.ssh
+  - /etc
+  - /root

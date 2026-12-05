@@ -1,0 +1,294 @@
+# ============================================================
+# ATLAS — AGENT CONTRACT
+# ============================================================
+#
+# Contrato formal para agentes Atlas.
+#
+# IMPORTANTE:
+# Este archivo define la estructura conceptual del contrato.
+# NO ejecuta agentes.
+#
+# ============================================================
+
+contract:
+  name: atlas-agent-contract
+  version: 1
+
+  description: >
+    Contrato formal que define la identidad, objetivo, contexto,
+    memoria, herramientas, permisos, límites, aprobaciones,
+    verificación, condiciones de parada y auditoría de un agente Atlas.
+
+# ============================================================
+# 1. IDENTITY
+# ============================================================
+
+identity:
+
+  required: true
+
+  fields:
+    name:
+      required: true
+      type: string
+
+    version:
+      required: true
+      type: integer
+
+    role:
+      required: true
+      type: string
+
+    description:
+      required: true
+      type: string
+
+# ============================================================
+# 2. OBJECTIVE
+# ============================================================
+
+objective:
+
+  required: true
+
+  fields:
+
+    primary:
+      required: true
+      type: string
+
+    success_criteria:
+      required: true
+      type: list
+
+    non_goals:
+      required: false
+      type: list
+
+# ============================================================
+# 3. CONTEXT
+# ============================================================
+
+context:
+
+  required: true
+
+  fields:
+
+    sources:
+      required: true
+      type: list
+
+    allowed_scopes:
+      required: true
+      type: list
+
+    forbidden_scopes:
+      required: true
+      type: list
+
+# ============================================================
+# 4. MEMORY
+# ============================================================
+
+memory:
+
+  required: true
+
+  fields:
+
+    enabled:
+      required: true
+      type: boolean
+
+    read_scopes:
+      required: true
+      type: list
+
+    write_scopes:
+      required: true
+      type: list
+
+# ============================================================
+# 5. TOOLS
+# ============================================================
+
+tools:
+
+  required: true
+
+  fields:
+
+    allowed:
+      required: true
+      type: list
+
+    denied:
+      required: true
+      type: list
+
+# ============================================================
+# 6. PERMISSIONS
+# ============================================================
+
+permissions:
+
+  required: true
+
+  fields:
+
+    allowed_actions:
+      required: true
+      type: list
+
+    denied_actions:
+      required: true
+      type: list
+
+    allowed_paths:
+      required: true
+      type: list
+
+    denied_paths:
+      required: true
+      type: list
+
+# ============================================================
+# 7. LIMITS
+# ============================================================
+
+limits:
+
+  required: true
+
+  fields:
+
+    max_steps:
+      required: true
+      type: integer
+
+    max_tool_calls:
+      required: true
+      type: integer
+
+    timeout_seconds:
+      required: true
+      type: integer
+
+# ============================================================
+# 8. APPROVALS
+# ============================================================
+
+approvals:
+
+  required: true
+
+  fields:
+
+    required_for:
+      required: true
+      type: list
+
+# ============================================================
+# 9. VERIFICATION
+# ============================================================
+
+verification:
+
+  required: true
+
+  fields:
+
+    required:
+      required: true
+      type: boolean
+
+    checks:
+      required: true
+      type: list
+
+    retry_policy:
+      required: true
+      type: object
+
+# ============================================================
+# 10. STOP CONDITIONS
+# ============================================================
+
+stop_conditions:
+
+  required: true
+
+  fields:
+
+    conditions:
+      required: true
+      type: list
+
+# ============================================================
+# 11. AUDIT
+# ============================================================
+
+audit:
+
+  required: true
+
+  fields:
+
+    enabled:
+      required: true
+      type: boolean
+
+    events:
+      required: true
+      type: list
+
+# ============================================================
+# EXECUTION MODEL
+# ============================================================
+
+execution_cycle:
+
+  required: true
+
+  sequence:
+
+    - OBJECTIVE
+    - PLAN
+    - ACTION
+    - RESULT
+    - VERIFICATION
+    - OBJECTIVE_CHECK
+    - NEXT_STEP_OR_FINISH
+
+# ============================================================
+# FAILURE MODEL
+# ============================================================
+
+failure_flow:
+
+  sequence:
+
+    - RESULT
+    - VERIFICATION
+    - CORRECTION
+    - VERIFICATION
+
+# ============================================================
+# SECURITY PRINCIPLE
+# ============================================================
+
+security:
+
+  least_privilege: true
+
+  explicit_tools_only: true
+
+  explicit_permissions_only: true
+
+  guardrails_mandatory: true
+
+  verification_mandatory: true
+
+  audit_mandatory: true

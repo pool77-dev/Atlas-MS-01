@@ -1,0 +1,28 @@
+version: 1
+
+chunk:
+
+  chunk_id: string
+
+  document_id: string
+
+  index: integer
+
+  heading: string
+
+  text: string
+
+  source:
+    filename: string
+    format: string
+
+  location:
+    page: integer|null
+    section: string|null
+
+  metadata:
+    language: string|null
+    project: string|null
+    tags: []
+
+  checksum: string

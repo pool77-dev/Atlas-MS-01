@@ -1,0 +1,68 @@
+# ==============================
+# ATLAS - GLOBAL GITIGNORE
+# ==============================
+
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+
+# Private keys / certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_ed25519
+id_ed25519_*
+**/security/private/*
+**/security/secrets/*
+
+# Local sensitive data
+/data/*
+/models/*
+/backups/*
+/logs/*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+
+# Docker
+*.pid
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary
+*.tmp
+*.temp
+.cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+/security/audit/logs/*
+
+# Independent project repositories
+/projects/
+/context/storage/normalized/
+/context/storage/metadata/*.jsonl
+*.bak
+*.save
+*.save.*
+
+# Excluded incomplete duplicate
+/infrastructure/docs/DECISIONS.mdes

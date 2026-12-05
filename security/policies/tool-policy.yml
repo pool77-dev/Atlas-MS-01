@@ -1,0 +1,20 @@
+version: 1
+
+tools:
+
+  read_project_file:
+    action: document.read
+    requires_approval: false
+    allowed_roots:
+      - ~/atlas/projects
+      - ~/atlas/public
+
+  write_project_file:
+    action: document.write
+    requires_approval: true
+    allowed_roots:
+      - ~/atlas/projects
+
+  generate_model_response:
+    action: model.generate
+    requires_approval: false

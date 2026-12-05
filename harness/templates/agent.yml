@@ -1,0 +1,119 @@
+# ============================================================
+# ATLAS — AGENT HARNESS TEMPLATE
+# ============================================================
+#
+# Plantilla base para cualquier agente Atlas.
+#
+# Este archivo NO ejecuta nada.
+#
+# ============================================================
+
+agent:
+
+  identity:
+
+    name: ""
+
+    version: 1
+
+    role: ""
+
+    description: ""
+
+  objective:
+
+    primary: ""
+
+    success_criteria: []
+
+    non_goals: []
+
+
+  context:
+
+    sources: []
+
+    allowed_scopes: []
+
+    forbidden_scopes: []
+
+
+  memory:
+
+    enabled: false
+
+    read_scopes: []
+
+    write_scopes: []
+
+
+  tools:
+
+    allowed: []
+
+    denied: []
+
+
+  permissions:
+
+    allowed_actions: []
+
+    denied_actions: []
+
+    allowed_paths: []
+
+    denied_paths: []
+
+
+  limits:
+
+    max_steps: 20
+
+    max_tool_calls: 30
+
+    timeout_seconds: 300
+
+
+  approvals:
+
+    required_for: []
+
+
+  verification:
+
+    required: true
+
+    checks: []
+
+    retry_policy:
+
+      max_retries: 2
+
+      on_failure: correct
+
+
+  stop_conditions:
+
+    conditions:
+
+      - objective_completed
+      - budget_exceeded
+      - repeated_failure
+      - safety_violation
+      - verification_failed
+
+
+  audit:
+
+    enabled: true
+
+    events:
+
+      - objective
+      - plan
+      - action
+      - result
+      - verification
+      - correction
+      - stop
+      - finish

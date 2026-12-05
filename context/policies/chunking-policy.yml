@@ -1,0 +1,44 @@
+version: 1
+
+name: atlas-structural-semantic-chunking
+
+purpose:
+  description: >
+    Divide documentos normalizados preservando estructura,
+    coherencia semántica y procedencia.
+
+strategy:
+  priority:
+    - document_structure
+    - semantic_units
+    - size_control
+
+size:
+  target_min: 800
+  target_max: 1600
+  preferred_min: 1000
+  preferred_max: 1400
+  hard_max: 2000
+
+rules:
+  preserve_headings: true
+  preserve_paragraphs: true
+  preserve_sentences: true
+  split_paragraphs_only_when_necessary: true
+  split_sentences_only_as_last_resort: true
+  preserve_document_provenance: true
+  preserve_chunk_checksum: true
+
+versioning:
+  policy_versioned: true
+  algorithm_versioned: true
+
+notes:
+  - >
+    Size limits are operational targets, not absolute semantic boundaries.
+  - >
+    Small structural chunks may be retained when they carry
+    meaningful document structure.
+  - >
+    The policy will be evaluated against real Atlas projects
+    and may evolve based on retrieval evaluation.

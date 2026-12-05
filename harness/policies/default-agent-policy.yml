@@ -1,0 +1,52 @@
+# ATLAS — DEFAULT AGENT POLICY
+
+version: 1
+
+principles:
+
+  least_privilege: true
+
+  explicit_tools_only: true
+
+  explicit_permissions_only: true
+
+  verification_required: true
+
+  audit_required: true
+
+restrictions:
+
+  shell:
+    allowed: false
+
+  sudo:
+    allowed: false
+
+  secrets:
+    allowed: false
+
+  unrestricted_network:
+    allowed: false
+
+  unrestricted_filesystem:
+    allowed: false
+
+limits:
+
+  max_steps: 20
+  max_tool_calls: 30
+  timeout_seconds: 300
+
+approval:
+
+  irreversible_actions: required
+  document_write: required
+  external_side_effects: required
+
+stop_conditions:
+
+  - objective_completed
+  - budget_exceeded
+  - repeated_failure
+  - safety_violation
+  - verification_failed
