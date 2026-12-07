@@ -1,60 +1,51 @@
 services:
   postgres:
-    image: postgres:16
+    image: postgres:16.16
     container_name: atlas-postgres
     restart: unless-stopped
-
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-
     ports:
-      - "127.0.0.1:${POSTGRES_PORT}:5432"
-
+    - 127.0.0.1:${POSTGRES_PORT}:5432
     volumes:
-      - ../../data/postgres:/var/lib/postgresql/data
-
+    - ../../data/postgres:/var/lib/postgresql/data
     networks:
-      - atlas-internal
-
+    - atlas-internal
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test:
+      - CMD-SHELL
+      - pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}
       interval: 10s
       timeout: 5s
       retries: 5
-
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine
     container_name: atlas-redis
     restart: unless-stopped
+    command: 'redis-server --requirepass ${REDIS_PASSWORD} --maxmemory 512mb --maxmemory-policy
+      allkeys-lru --appendonly yes --appendfilename "appendonly.aof"
 
-    command: >
-      redis-server
-      --requirepass ${REDIS_PASSWORD}
-      --maxmemory 512mb
-      --maxmemory-policy allkeys-lru
-      --appendonly yes
-      --appendfilename "appendonly.aof"
-
+      '
     volumes:
-      - ../../data/redis:/data
-
+    - ../../data/redis:/data
     networks:
-      - atlas-internal
-
+    - atlas-internal
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      test:
+      - CMD
+      - redis-cli
+      - -a
+      - ${REDIS_PASSWORD}
+      - ping
       interval: 10s
       timeout: 5s
       retries: 5
-
-
   n8n:
-    image: n8nio/n8n:latest
+    image: n8nio/n8n:2.50.7
     container_name: atlas-n8n
     restart: unless-stopped
-
     environment:
       DB_TYPE: postgresdb
       DB_POSTGRESDB_HOST: atlas-postgres
@@ -72,44 +63,105 @@ services:
       N8N_PROTOCOL: http
       GENERIC_TIMEZONE: Europe/Madrid
       TZ: Europe/Madrid
-
     ports:
-      - "127.0.0.1:5678:5678"
-
+    - 127.0.0.1:5678:5678
     volumes:
-      - ../../data/n8n:/home/node/.n8n
-
+    - ../../data/n8n:/home/node/.n8n
     networks:
-      - atlas-internal
-
+    - atlas-internal
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
-
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:5678/healthz || exit 1"]
+      test:
+      - CMD-SHELL
+      - wget -qO- http://localhost:5678/healthz || exit 1
       interval: 30s
       timeout: 10s
       retries: 5
   ollama:
-    image: ollama/ollama:0.34.0
+    image: ollama/ollama:0.40.21
     container_name: atlas-ollama
     restart: unless-stopped
-
     volumes:
-      - ../../models/ollama:/root/.ollama
-
+    - ../../models/ollama:/root/.ollama
     networks:
-      - atlas-internal
-
+    - atlas-internal
     healthcheck:
-      test: ["CMD", "ollama", "list"]
+      test:
+      - CMD
+      - ollama
+      - list
       interval: 30s
       timeout: 10s
       retries: 5
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.13.5
+    container_name: atlas-open-webui
+    restart: unless-stopped
+    env_file:
+    - ./open-webui.env
+    ports:
+    - 127.0.0.1:8080:8080
+    volumes:
+    - ../../data/open-webui:/app/backend/data
+    networks:
+    - atlas-internal
+    depends_on:
+      ollama:
+        condition: service_started
+  harness-runtime:
+    profiles:
+    - runtime
+    build:
+      context: ./harness-runtime
+      dockerfile: Dockerfile
+    container_name: atlas-harness-runtime
+    restart: 'no'
+    user: ${ATLAS_UID:-1000}:${ATLAS_GID:-1000}
+    environment:
+      PYTHONPATH: /home/atlas/atlas:/home/atlas/atlas/security/guardrails
+      REDIS_HOST: atlas-redis-guardrails
+      REDIS_PORT: '6379'
+      REDIS_PASSWORD: ${REDIS_GUARDRAILS_PASSWORD:?REDIS_GUARDRAILS_PASSWORD is required}
+      ATLAS_APPROVAL_DB: /home/atlas/atlas/data/guardrails/approvals.sqlite3
+    volumes:
+    - ../..:/home/atlas/atlas:ro
+    - ../../data/guardrails:/home/atlas/atlas/data/guardrails
+    - ../../security/guardrails/audit:/home/atlas/atlas/security/guardrails/audit
+    networks:
+    - atlas-internal
+    depends_on:
+      redis-guardrails:
+        condition: service_healthy
+  redis-guardrails:
+    profiles:
+    - runtime
+    image: redis:7.4.12-alpine
+    container_name: atlas-redis-guardrails
+    restart: unless-stopped
+    command: 'redis-server --requirepass ${REDIS_GUARDRAILS_PASSWORD} --maxmemory 64mb --maxmemory-policy
+      noeviction --appendonly yes --appendfilename "appendonly.aof" --appendfsync
+      everysec
 
+      '
+    volumes:
+    - ../../data/redis-guardrails:/data
+    networks:
+    - atlas-internal
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - -a
+      - ${REDIS_GUARDRAILS_PASSWORD}
+      - --no-auth-warning
+      - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
 networks:
   atlas-internal:
     external: true

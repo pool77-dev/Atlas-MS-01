@@ -1,0 +1,36 @@
+{
+  "project_path": "/home/atlas/atlas",
+  "graph_path": "/home/atlas/atlas/graphify-out/graph.json",
+  "audit_log_path": "/home/atlas/atlas/security/audit/logs/mcp-bridge.jsonl",
+  "allowed_tools": [
+    "query_graph",
+    "affected",
+    "get_node",
+    "get_section",
+    "get_neighbors",
+    "get_community",
+    "god_nodes",
+    "graph_stats",
+    "shortest_path",
+    "import_cycles"
+  ],
+  "denied_tools": [
+    "list_prs",
+    "get_pr_impact",
+    "triage_prs"
+  ],
+  "forbidden_args": [
+    "project_path",
+    "project_root",
+    "working_directory",
+    "repo_path"
+  ],
+  "graphify": {
+    "command": "/home/atlas/atlas/infrastructure/mcp/atlas-graph-bridge/launch_graphify_bwrap.sh",
+    "args": [],
+    "call_timeout_seconds": 60,
+    "connect_timeout_seconds": 30,
+    "max_reconnect_attempts": 3,
+    "reconnect_backoff_seconds": 2
+  }
+}

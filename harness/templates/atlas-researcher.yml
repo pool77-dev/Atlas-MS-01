@@ -165,7 +165,7 @@ agent:
 
     max_tool_calls: 30
 
-    timeout_seconds: 600
+    timeout_seconds: 300
 
   # ==========================================================
   # APPROVALS

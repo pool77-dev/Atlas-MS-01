@@ -66,3 +66,14 @@ Thumbs.db
 
 # Excluded incomplete duplicate
 /infrastructure/docs/DECISIONS.mdes
+
+# Secretos de Open WebUI
+infrastructure/docker/open-webui.env
+
+# Atlas generated and operational files
+graphify-out/
+**/__pycache__/
+security/guardrails/audit/logs/
+harness/contracts/atlas-harness-smoke.json
+harness/plans/atlas-harness-smoke.json
+infrastructure/docker/compose.yml.pre-update-*
